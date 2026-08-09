@@ -1,0 +1,43 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 6 (0x6)
+        Signature Algorithm: GOST R 34.10-2012 with GOST R 34.11-2012 (256 bit)
+        Issuer: C=RU, ST=Moscow, O=Gost, CN=Gost Root CA
+        Validity
+            Not Before: Aug  9 15:11:39 2026 GMT
+            Not After : Aug  6 15:11:39 2036 GMT
+        Subject: C=RU, O=Client, CN=SSSSSAAADDE
+        Subject Public Key Info:
+            Public Key Algorithm: GOST R 34.10-2012 with 256 bit modulus
+                Public key:
+                   X:4C26920A5D80CDE5E6A899094AF36FBBF7D13737607E9156F9D60CBB7EB96700
+                   Y:4CA579DE1DBB22A1D6E208236D0D7AE7CDEB2D22D61AD9865D4D080462E33955
+                Parameter set: id-GostR3410-2001-CryptoPro-A-ParamSet
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Key Usage: 
+                Digital Signature, Key Encipherment
+            X509v3 Subject Key Identifier: 
+                6E:5D:A5:15:42:E4:C4:CC:72:4F:26:3A:D7:4E:6F:DB:CA:30:B1:D3
+            X509v3 Authority Key Identifier: 
+                20:50:8D:C8:4D:83:27:BC:63:07:BA:6F:9A:6A:42:F5:1F:E6:6E:D3
+    Signature Algorithm: GOST R 34.10-2012 with GOST R 34.11-2012 (256 bit)
+    Signature Value:
+        7d:3a:71:f8:1d:b0:bf:96:c8:08:75:5c:30:fc:88:6e:b2:09:
+        2a:e5:3f:2e:33:34:2a:d7:3b:68:be:bd:95:d2:25:ec:95:f5:
+        53:a9:87:1a:a5:7d:cc:59:9d:f3:81:c3:4b:b1:20:72:fb:df:
+        80:ee:3e:e1:99:3a:2b:37:02:91
+-----BEGIN CERTIFICATE-----
+MIIByzCCAXagAwIBAgIBBjAMBggqhQMHAQEDAgUAMEQxCzAJBgNVBAYTAlJVMQ8w
+DQYDVQQIDAZNb3Njb3cxDTALBgNVBAoMBEdvc3QxFTATBgNVBAMMDEdvc3QgUm9v
+dCBDQTAeFw0yNjA4MDkxNTExMzlaFw0zNjA4MDYxNTExMzlaMDQxCzAJBgNVBAYT
+AlJVMQ8wDQYDVQQKDAZDbGllbnQxFDASBgNVBAMMC1NTU1NTQUFBRERFMGYwHwYI
+KoUDBwEBAQEwEwYHKoUDAgIjAQYIKoUDBwEBAgIDQwAEQABnuX67DNb5VpF+YDc3
+0fe7b/NKCZmo5uXNgF0KkiZMVTnjYgQITV2G2RrWIi3rzed6DW0jCOLWoSK7Hd55
+pUyjWjBYMAkGA1UdEwQCMAAwCwYDVR0PBAQDAgWgMB0GA1UdDgQWBBRuXaUVQuTE
+zHJPJjrXTm/byjCx0zAfBgNVHSMEGDAWgBQgUI3ITYMnvGMHum+aakL1H+Zu0zAM
+BggqhQMHAQEDAgUAA0EAfTpx+B2wv5bICHVcMPyIbrIJKuU/LjM0Ktc7aL69ldIl
+7JX1U6mHGqV9zFmd84HDS7EgcvvfgO4+4Zk6KzcCkQ==
+-----END CERTIFICATE-----

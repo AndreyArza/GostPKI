@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PKI Web Interface</title>
+  <style>
+    /* Reset and base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f6f8fa;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+      padding: 48px 56px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 32px;
+      letter-spacing: -0.3px;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .input-row textarea {
+      flex: 1;
+      min-height: 56px;
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: #0f172a;
+    }
+
+    .input-row textarea:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+    }
+
+    .input-row textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .btn-file {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 40px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1e293b;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 200px;
+    }
+
+    .btn-file:hover {
+      background: #e9edf2;
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border: none;
+      border-radius: 40px;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      min-width: 200px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: #22c55e;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #16a34a;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #e9edf2;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #475569;
+      min-height: 20px;
+      word-break: break-all;
+    }
+
+    .status.error {
+      color: #ef4444;
+    }
+
+    .status.success {
+      color: #22c55e;
+    }
+
+    /* CRL section: no textarea */
+    .section:last-of-type .input-row {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px 20px;
+      }
+
+      .input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-file {
+        justify-content: center;
+        height: 48px;
+        min-width: unset;
+        width: 100%;
+      }
+
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        min-width: unset;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>{{PKI_NAME}} Web Interface</h1>
+
+    <!-- 1. Sign CSR -->
+    <section class="section">
+      <div class="section-title">Sign CSR</div>
+      <div class="input-row">
+        <textarea placeholder="Paste CSR here..." id="signTextarea"></textarea>
+        <button class="btn-file" id="signFileBtn">Open File</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-primary" id="signBtn">Sign</button>
+      </div>
+      <div class="status" id="signStatus"></div>
+    </section>
+
+    <!-- 2. Revoke Certificate -->
+    <section class="section">
+      <div class="section-title">Revoke Certificate</div>
+      <div class="input-row">
+        <textarea placeholder="Paste certificate here..." id="revokeTextarea"></textarea>
+        <button class="btn-file" id="revokeFileBtn">Open File</button>
+      </div>
+      <div class="action-row">
+        <button class="btn-primary" id="revokeBtn">Revoke</button>
+      </div>
+      <div class="status" id="revokeStatus"></div>
+    </section>
+
+    <!-- 3. Get CRL -->
+    <section class="section">
+      <div class="section-title">Get CRL</div>
+      <div class="action-row">
+        <button class="btn-secondary" id="crlBtn">Download CRL</button>
+      </div>
+      <div class="status" id="crlStatus"></div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
